@@ -1,5 +1,4 @@
-# Project Plan
-
+# Project Plan - Team F
 Required deliverable, written in Chapter 11 and updated as things change.
 Keep it to this one page.
 
@@ -16,10 +15,10 @@ this file:
 
 ## 1. The tool
 
-- **Name**: \<project name\>
-- **One sentence**: \<what it does, for whom\>
-- **Category**: design / development / management / operations automation / data processing / security
-- **Track**: A only / A + B (keep one)
+- **Name**: Student Server Status Tracker
+- **One sentence**: A simple Python tool that reads server information from a CSV file and filters the servers that are currently online and located in the Asia region.
+- **Category**: data processing
+- **Track**: A only
   - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
   - B = challenge, optional: Track A plus one extension of your own tool
 
@@ -27,9 +26,9 @@ this file:
 
 | | Our project |
 |---|---|
-| **Input** | \<file, values, or API response - be specific\> |
-| **Processing step** | \<the one decision or calculation the tool makes\> |
-| **Output** | \<terminal table / Excel file / log file - what the user sees\> |
+| **Input** | servers.csv containing name, region, status, and CPU usage |
+| **Processing step** | Filter only the servers that are online and in the asia region |
+| **Output** | Display a clean formatted table of the filtered servers in the terminal |
 
 **Definition of done**: one run command, one input, one output result.
 Anything beyond that is track B, not the baseline.
@@ -38,7 +37,8 @@ Anything beyond that is track B, not the baseline.
 
 | Library | Why we need it | On the whitelist? |
 |---|---|---|
-| \<library\> | \<reason\> | yes / ask instructor |
+| pandas | Reads server data from a CSV file and filters by status and region | yes |
+| rich | Displays the filtered server information in a clear, formatted table in the terminal | yes |
 
 One row for each library. For example: `| pandas | reads servers.csv | yes |`
 
@@ -52,10 +52,10 @@ this table.
 
 | Role | Who |
 |---|---|
-| PM | |
-| Developer | |
-| Documentation | |
-| Reviewer | |
+| PM | @23120201-sabuj |
+| Developer | @23120202-ctrl |
+| Documentation | @lama-trust |
+| Reviewer | @23120201-sabuj |
 
 ## 5. Schedule
 
