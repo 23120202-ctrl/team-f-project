@@ -1,15 +1,4 @@
-"""Input and output helpers - already written for you.
-
-Read this file to see how the whitelisted libraries are used in practice, but
-you do not have to change anything here to finish track A.
-
-Libraries used here (all from the course whitelist):
-    PyYAML  - read config.yaml
-    pandas  - read the input CSV
-    rich    - print the result table in the terminal
-    openpyxl- save the result as an Excel file (through pandas)
-    loguru  - log what the tool is doing
-"""
+"""Input and output helpers for the server tracker."""
 
 from __future__ import annotations
 
@@ -26,14 +15,14 @@ console = Console()
 
 def load_config(path: str | Path) -> dict:
     """Read config.yaml into a plain dictionary."""
-    with open(path, "r", encoding="utf-8") as f:
-        config = yaml.safe_load(f)
+    with open(path, "r", encoding="utf-8") as file:
+        config = yaml.safe_load(file)
     logger.info("Loaded config from {}", path)
     return config
 
 
 def read_records(path: str | Path) -> list[dict]:
-    """Read the input CSV into a list of dictionaries (one per row)."""
+    """Read the input CSV into a list of dictionaries."""
     frame = pd.read_csv(path)
     records = frame.to_dict(orient="records")
     logger.info("Read {} records from {}", len(records), path)
@@ -41,17 +30,30 @@ def read_records(path: str | Path) -> list[dict]:
 
 
 def render_table(records: list[dict], title: str) -> None:
-    """Print the records as a table in the terminal."""
+    """Display filtered servers in a formatted terminal table."""
+    if not records:
+        console.print("[yellow]No online servers found in Asia.[/yellow]")
+        return
+
     table = Table(title=title)
     table.add_column("Name")
-    table.add_column("Score", justify="right")
+    table.add_column("Region")
+    table.add_column("Status")
+    table.add_column("CPU Usage", justify="right")
+
     for record in records:
-        table.add_row(str(record["name"]), str(record["score"]))
+        table.add_row(
+            str(record["name"]),
+            str(record["region"]),
+            str(record["status"]),
+            str(record["cpu_usage"]),
+        )
+
     console.print(table)
 
 
 def save_excel(records: list[dict], path: str | Path) -> None:
-    """Save the records as an .xlsx file next to your project."""
+    """Save the filtered records as an Excel file."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(records).to_excel(path, index=False)
     logger.info("Saved {} records to {}", len(records), path)

@@ -1,0 +1,8 @@
+name,region,status,cpu_usage
+Server-A,Asia,online,45
+Server-B,Europe,online,60
+Server-C,Asia,offline,30
+Server-D,Asia,online,75
+Server-E,North America,online,55
+Server-F,Asia,online,20
+Server-G,Europe,offline,80
